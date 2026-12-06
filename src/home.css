@@ -1,0 +1,373 @@
+/* ==========================================================================
+   Home (fusion con la propuesta de Lovable)
+   Tipografia y colores del manual: Saira (titulos), Spirits Neutral (subtitulos
+   y textos cortos), Satoshi (parrafos). Paleta: rojo, tinta, crema, verde.
+   Esquinas apenas redondeadas, como el sello.
+   ========================================================================== */
+
+.home-wrap {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2rem);
+}
+
+.home-kicker {
+  display: block;
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--color-red);
+  margin: 0;
+}
+
+.home-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 1.1rem;
+  text-decoration: none;
+  padding: 0.95rem 1.5rem;
+  border-radius: 5px;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.home-btn:hover { transform: translateY(-2px); }
+
+.home-btn--red { background: var(--color-red); color: var(--color-warm-white); }
+.home-btn--red:hover { background: #cf2f30; }
+
+.home-btn--ghost-light { color: var(--color-warm-white); border-color: rgba(255, 250, 243, 0.4); background: transparent; }
+.home-btn--ghost-light:hover { background: var(--color-warm-white); color: var(--color-black); }
+
+.home-btn--ghost-dark { color: var(--color-black); border-color: var(--color-black); background: transparent; }
+.home-btn--ghost-dark:hover { background: var(--color-black); color: var(--color-warm-white); }
+
+/* Fondo de puntitos */
+.grain {
+  background-color: var(--color-warm-white);
+  background-image: radial-gradient(rgba(16, 24, 21, 0.12) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+
+/* ---------- Hero ---------- */
+.home-hero {
+  width: 100%;
+  min-height: 100svh;
+  background-color: var(--color-black);
+  color: var(--color-warm-white);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: calc(72px + 3rem) 0 4rem;
+}
+
+.home-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.home-hero-title {
+  font-family: var(--font-title);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(3.5rem, 13vw, 7.5rem);
+  line-height: 0.9;
+  letter-spacing: -0.01em;
+  margin: 1.5rem 0 0;
+}
+
+.home-hero-title .is-red { color: var(--color-red); }
+
+.home-hero-sub {
+  font-family: var(--font-body);
+  font-weight: 400;
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  line-height: 1.4;
+  color: rgba(255, 250, 243, 0.8);
+  max-width: 30ch;
+  margin: 2rem 0 0;
+}
+
+.home-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2.5rem;
+}
+
+.home-hero-media {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  justify-self: end;
+}
+
+.home-hero-photo {
+  aspect-ratio: 4 / 5;
+  border: 4px solid var(--color-red);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.home-hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.home-sello {
+  position: absolute;
+  left: -1.5rem;
+  bottom: -1.5rem;
+  width: 8rem;
+  height: 8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--color-green);
+  color: var(--color-warm-white);
+  border-radius: 10px;
+  transform: rotate(-10deg);
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: 1.35rem;
+  line-height: 1;
+  text-transform: uppercase;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 900px) {
+  .home-hero-grid { grid-template-columns: 1fr; }
+  .home-hero-media { max-width: 460px; justify-self: center; }
+  .home-sello { width: 6.5rem; height: 6.5rem; font-size: 1.1rem; left: -0.75rem; bottom: -1rem; }
+}
+
+/* ---------- La casa ---------- */
+.home-casa {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 6rem 0;
+  color: var(--color-black);
+}
+
+.home-casa-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(2.5rem, 6vw, 4.5rem);
+  align-items: center;
+}
+
+.home-casa-photo {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+  box-shadow: 0 24px 60px rgba(16, 24, 21, 0.25);
+  display: block;
+}
+
+.home-casa-title {
+  font-family: var(--font-title);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(2.6rem, 5.5vw, 4.5rem);
+  line-height: 0.95;
+  margin: 1rem 0 0;
+}
+
+.home-casa-title .is-red { color: var(--color-red); }
+
+.home-casa-copy {
+  font-family: var(--font-caption);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: rgba(16, 24, 21, 0.72);
+  max-width: 46ch;
+  margin: 1.5rem 0 0;
+}
+
+.home-casa-facts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin: 2.5rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(16, 24, 21, 0.15);
+}
+
+.home-casa-facts dt {
+  font-family: var(--font-title);
+  font-weight: 900;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.home-casa-facts dd {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: rgba(16, 24, 21, 0.65);
+  margin: 0.35rem 0 0;
+}
+
+@media (max-width: 900px) {
+  .home-casa-grid { grid-template-columns: 1fr; }
+}
+
+/* ---------- Franjas de palabras ---------- */
+.home-bands {
+  width: 100%;
+  overflow: hidden;
+  padding: 3rem 0;
+}
+
+.home-bands-inner {
+  width: 110%;
+  margin-left: -5%;
+  background: var(--color-black);
+  transform: rotate(-2deg);
+  padding: 0.75rem 0;
+}
+
+.band-row {
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0.4rem 0;
+}
+
+.band-track {
+  display: flex;
+  width: max-content;
+  animation: band-scroll 40s linear infinite;
+  will-change: transform;
+}
+
+.band-row--reverse .band-track { animation-direction: reverse; }
+
+.band-track span {
+  display: inline-flex;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+  padding-right: clamp(1.5rem, 3vw, 2.5rem);
+  font-family: var(--font-title);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(3.25rem, 9vw, 7rem);
+  line-height: 1;
+  color: var(--color-warm-white);
+}
+
+.band-row--reverse .band-track span { color: var(--color-red); }
+
+/* Separador: un modulo cuadrado del logo */
+.band-track span::after {
+  content: '';
+  width: 0.28em;
+  height: 0.28em;
+  border-radius: 2px;
+  background: var(--color-red);
+}
+
+.band-row--reverse .band-track span::after { background: var(--color-warm-white); }
+
+@keyframes band-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .band-track { animation: none; }
+}
+
+/* ---------- El lugar ---------- */
+.home-lugar {
+  width: 100%;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 6rem 0;
+  background: var(--color-warm-white);
+  color: var(--color-black);
+  scroll-margin-top: 72px;
+}
+
+.home-lugar-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.home-lugar-title {
+  font-family: var(--font-title);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(3rem, 9vw, 7rem);
+  line-height: 0.9;
+  margin: 1rem 0 0;
+}
+
+.home-lugar-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.home-lugar-dron {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 50% 60%;
+  border-radius: 10px;
+  display: block;
+}
+
+.home-lugar-map {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--color-black);
+}
+
+.home-lugar-map img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.home-lugar-map:hover img { transform: scale(1.05); }
+
+.home-lugar-chip {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-warm-white);
+  background: var(--color-black);
+  padding: 0.55rem 0.9rem;
+  border-radius: 5px;
+}
+
+@media (max-width: 760px) {
+  .home-lugar-grid { grid-template-columns: 1fr; }
+  .home-lugar-map { aspect-ratio: 1 / 1; }
+}

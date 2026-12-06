@@ -1,50 +1,33 @@
-import { modules, categoriesMap } from './photos.js'
+import { categoriesMap } from './photos.js'
 import { renderNav, initNav } from './nav.js'
+import './home.css'
 
-// --- Foto para el resumen (about): al azar entre todas las categorias, menos pizza-cenital ---
-const aboutPhotoPool = Object.entries(categoriesMap)
+import heroPhoto from './assets/photos/picadas/_MG_9956bc.jpg'
+
+// --- Foto de "La casa": al azar entre todas las categorias, menos pizza-cenital ---
+const casaPhotoPool = Object.entries(categoriesMap)
   .filter(([category]) => category !== 'pizza-cenital')
   .flatMap(([, files]) => files)
-const aboutPhoto = aboutPhotoPool.length
-  ? aboutPhotoPool[Math.floor(Math.random() * aboutPhotoPool.length)]
+const casaPhoto = casaPhotoPool.length
+  ? casaPhotoPool[Math.floor(Math.random() * casaPhotoPool.length)]
   : ''
 
-// --- Marquee de palabras: config y helpers ---
-const allPhotos = Object.values(modules)
-const marqueeRows = [
-  { word: 'PIZZA', dir: 'left' },
-  { word: 'SCHIACCIATA', dir: 'right' },
-  { word: 'CALZONES', dir: 'left' },
-  { word: 'NEGRONI', dir: 'right' },
-  { word: 'BIRRA', dir: 'left' },
-  { word: 'TIRAMISÚ', dir: 'right' },
-]
-const MARQUEE_REPEATS = 12 // cuantas veces se repite la palabra por tramo (asegura loop sin cortes)
-const MARQUEE_ACCENT_CHANCE = 0.05 // probabilidad de que una repeticion salga en rojo
-const MARQUEE_SPEED = 55 // px por segundo: misma velocidad visual para todas las filas
-const MARQUEE_FONT = { family: 'var(--font-body)', weight: 900 } // Spirits Neutral Black
+const MAPS_URL = 'https://maps.app.goo.gl/jLTDVqsv6c8ZxT6M9'
 
-function buildMarqueeTrack(word, accentPattern) {
+// --- Franjas de palabras: dos filas que corren en sentidos opuestos ---
+const bandWords = ['Pizza', 'Schiacciata', 'Calzones', 'Negroni', 'Birra', 'Tiramisú']
+const BAND_REPEATS = 2 // cada track se duplica para que el loop no tenga cortes
+
+function buildBand(reverse) {
+  const words = Array.from({ length: BAND_REPEATS * 2 }, () => bandWords).flat()
   return `
-    <div class="marquee-track">
-      ${accentPattern.map((isAccent) => `<span class="${isAccent ? 'is-accent' : ''}">${word}</span>`).join('')}
+    <div class="band-row${reverse ? ' band-row--reverse' : ''}">
+      <div class="band-track">
+        ${words.map((w) => `<span>${w}</span>`).join('')}
+      </div>
     </div>
   `
 }
-
-const marqueeRowsHtml = marqueeRows
-  .map((row) => {
-    const accentPattern = Array.from({ length: MARQUEE_REPEATS }, () => Math.random() < MARQUEE_ACCENT_CHANCE)
-    return `
-    <div class="marquee-row marquee-${row.dir}">
-      ${buildMarqueeTrack(row.word, accentPattern)}
-      ${buildMarqueeTrack(row.word, accentPattern)}
-    </div>
-  `
-  })
-  .join('')
-
-const marqueePhoto = allPhotos.length ? allPhotos[Math.floor(Math.random() * allPhotos.length)] : ''
 
 // --- Instagram: embeds oficiales (oEmbed) de publicaciones elegidas a mano ---
 // "Expres": sin servicios de terceros ni cuentas nuevas. Para sumar/cambiar posts,
@@ -101,35 +84,66 @@ const starsPct = ((googleReviews.rating / 5) * 100).toFixed(0)
 
 document.querySelector('#app').innerHTML = `
   ${renderNav()}
-  <div class="hero">
-    <img src="/malandrino-3d-negro.svg" alt="Malandrino" class="hero-logo" />
-  </div>
-  <section class="about-section">
-    <div class="about-inner">
-      <div class="about-text">
-        <span class="about-kicker">Malandrino</span>
-        <h2 class="about-heading">Simple.<br />Auténtico.<br />Nuestro.</h2>
-        <p class="about-copy">Pizzería, schiacciateria y bar cultural en pleno San Juan capital. Masa de fermentación larga con biga y horneado a la piedra. Además de pizzas y schiacciatas, tenés tragos clásicos, buena música en vivo y un ambiente pensado para el encuentro.</p>
+  <section class="home-hero" id="inicio">
+    <div class="home-wrap home-hero-grid">
+      <div>
+        <p class="home-kicker">Pizzería · Schiacciateria · Bar cultural</p>
+        <h1 class="home-hero-title">Simple.<br /><span class="is-red">Auténtico.</span><br />Nuestro.</h1>
+        <p class="home-hero-sub">Masa de fermentación larga con biga, horneada a la piedra en pleno San Juan capital.</p>
+        <div class="home-hero-ctas">
+          <button type="button" class="home-btn home-btn--red" data-open-pedir>Hacer un pedido &rarr;</button>
+          <a href="${MAPS_URL}" target="_blank" rel="noopener" class="home-btn home-btn--ghost-light">Cómo llegar</a>
+        </div>
       </div>
-      <div class="about-photo">
-        <img src="${aboutPhoto}" alt="Pizza de Malandrino" class="about-photo-img" />
+      <div class="home-hero-media">
+        <div class="home-hero-photo">
+          <img src="${heroPhoto}" alt="Picada de Malandrino con pan recién salido del horno" fetchpriority="high" />
+        </div>
+        <div class="home-sello" aria-hidden="true">A la<br />piedra</div>
       </div>
     </div>
   </section>
-  <section class="dron-section" aria-label="Malandrino desde arriba">
-    <img src="/lugar/banda-dron.jpg" alt="Malandrino visto desde arriba, en la esquina de Urquiza Sur 991" class="dron-img" loading="lazy" />
-    <a href="/local.html" class="dron-chip">Conocé el lugar &rarr;</a>
-  </section>
-  <section class="word-marquee" style="font-family:${MARQUEE_FONT.family};font-weight:${MARQUEE_FONT.weight}">
-    <div class="word-marquee-rows">
-      ${marqueeRowsHtml}
+
+  <section class="home-casa grain">
+    <div class="home-wrap home-casa-grid">
+      <img src="${casaPhoto}" alt="Plato de Malandrino" class="home-casa-photo" loading="lazy" />
+      <div>
+        <p class="home-kicker">La casa</p>
+        <h2 class="home-casa-title">Masa que <span class="is-red">espera</span>,<br />horno que no perdona.</h2>
+        <p class="home-casa-copy">Pizzería, schiacciateria y bar cultural. Además de pizzas y schiacciatas, tenés tragos clásicos, buena música en vivo y un ambiente pensado para el encuentro.</p>
+        <dl class="home-casa-facts">
+          <div><dt>Biga</dt><dd>Fermentación larga</dd></div>
+          <div><dt>Piedra</dt><dd>Horneado</dd></div>
+          <div><dt>Mié a Dom</dt><dd>De 20 a 02 h</dd></div>
+        </dl>
+      </div>
     </div>
-    <img src="${marqueePhoto}" alt="" class="word-marquee-image" />
   </section>
-  <section class="map-section" id="ubicacion">
-    <a href="https://maps.app.goo.gl/jLTDVqsv6c8ZxT6M9" target="_blank" rel="noopener" class="map-link" aria-label="Ver Malandrino en Google Maps">
-      <img src="/map.svg" alt="Mapa de ubicación de Malandrino" class="map-image" />
-    </a>
+
+  <section class="home-bands grain" aria-hidden="true">
+    <div class="home-bands-inner">
+      ${buildBand(false)}
+      ${buildBand(true)}
+    </div>
+  </section>
+
+  <section class="home-lugar" id="ubicacion">
+    <div class="home-wrap">
+      <div class="home-lugar-head">
+        <div>
+          <p class="home-kicker">El lugar</p>
+          <h2 class="home-lugar-title">Urquiza Sur 991</h2>
+        </div>
+        <a href="/local.html" class="home-btn home-btn--ghost-dark">Conocé el lugar &rarr;</a>
+      </div>
+      <div class="home-lugar-grid">
+        <img src="/lugar/banda-dron.jpg" alt="Malandrino visto desde arriba, en la esquina de Urquiza Sur 991" class="home-lugar-dron" loading="lazy" />
+        <a href="${MAPS_URL}" target="_blank" rel="noopener" class="home-lugar-map" aria-label="Ver Malandrino en Google Maps">
+          <img src="/map.svg" alt="Mapa de ubicación de Malandrino" loading="lazy" />
+          <span class="home-lugar-chip">Abrir en Google Maps &#8599;</span>
+        </a>
+      </div>
+    </div>
   </section>
 
   <section class="brindis-section">
@@ -232,54 +246,7 @@ function processInstagramEmbeds(retries = 10) {
 }
 processInstagramEmbeds()
 
-// --- Inclinacion 3D segun posicion del mouse (reutilizable) ---
-function setupTilt(containerEl, targetEl, maxTilt = 16, baseTransform = '') {
-  if (!containerEl || !targetEl) return
-  // baseTransform: para elementos que ya tienen un transform propio (ej. centrado con
-  // translate(-50%,-50%) o una rotacion fija) y no lo pueden perder al aplicar el tilt.
-  const prefix = baseTransform ? `${baseTransform} ` : ''
-
-  containerEl.addEventListener('mousemove', (event) => {
-    const rect = containerEl.getBoundingClientRect()
-    const relX = (event.clientX - rect.left) / rect.width - 0.5 // -0.5 a 0.5
-    const relY = (event.clientY - rect.top) / rect.height - 0.5
-
-    const rotateY = relX * maxTilt * 2
-    const rotateX = -relY * maxTilt * 2
-
-    targetEl.style.transform = `${prefix}perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`
-  })
-
-  containerEl.addEventListener('mouseleave', () => {
-    targetEl.style.transform = `${prefix}perspective(900px) rotateX(0deg) rotateY(0deg)`
-  })
-}
-
-// Logo del hero
-setupTilt(document.querySelector('.hero'), document.querySelector('.hero-logo'))
-
-// Imagen del marquee (mismo movimiento que el logo del hero; mantiene su centrado y su inclinacion fija de 3deg como base)
-setupTilt(
-  document.querySelector('.word-marquee'),
-  document.querySelector('.word-marquee-image'),
-  16,
-  'translate(-50%, -50%) rotate(3deg)'
-)
-
-// --- Marquee: ajusta la duracion de cada fila segun su ancho real, para que todas
-// se desplacen a la misma velocidad en px/seg (no en segundos por vuelta) ---
-function syncMarqueeSpeeds() {
-  document.querySelectorAll('.marquee-row').forEach((row) => {
-    const track = row.querySelector('.marquee-track')
-    if (!track) return
-    const width = track.getBoundingClientRect().width
-    if (width > 0) {
-      row.style.animationDuration = `${width / MARQUEE_SPEED}s`
-    }
-  })
-}
-
-syncMarqueeSpeeds()
-if (document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(syncMarqueeSpeeds)
-}
+// "Hacer un pedido" del hero abre el mismo modal que el boton "Pedí ya" del nav
+document.querySelectorAll('[data-open-pedir]').forEach((btn) => {
+  btn.addEventListener('click', () => document.querySelector('#pedir-ya-btn')?.click())
+})
