@@ -18,21 +18,16 @@ const store = {
 document.querySelector('#app').innerHTML = `
   ${renderNav()}
   <div class="cv" id="cv" data-carta="comida">
-    <div class="cv-guarda" aria-hidden="true"></div>
-    <header class="cv-head">
-      <div class="cv-tabs" role="tablist" aria-label="Carta">
-        <button class="cv-tab" role="tab" id="tab-comida" data-carta="comida" aria-selected="true">Comida</button>
-        <button class="cv-tab" role="tab" id="tab-bebidas" data-carta="bebidas" aria-selected="false">Bebidas</button>
-      </div>
-      <p class="cv-tagline">Masa de larga fermentación con biga, horneada a la piedra.</p>
-    </header>
-    <nav class="cv-chips" id="cv-chips" aria-label="Secciones"></nav>
+    <div class="cv-bar" id="cv-bar">
+      <nav class="cv-chips" id="cv-chips" aria-label="Secciones"></nav>
+      <button class="cv-switch" id="cv-switch" type="button"></button>
+    </div>
     <main class="cv-main" id="cv-main" aria-live="polite"><p class="cv-state">Cargando la carta…</p></main>
     <footer class="cv-foot">
+      <p>Masa de larga fermentación con biga, horneada a la piedra.</p>
       <p>Urquiza Sur 991 · Capital, San Juan</p>
       <p id="cv-upd"></p>
     </footer>
-    <div class="cv-guarda" aria-hidden="true"></div>
   </div>
   <dialog class="cv-dlg" id="cv-dlg" aria-labelledby="cv-dnom">
     <div style="position:relative">
@@ -67,7 +62,11 @@ function precios(it) {
 function render() {
   root.dataset.carta = carta
   $('#cv-dlg').dataset.carta = carta
-  document.querySelectorAll('.cv-tab').forEach((t) => t.setAttribute('aria-selected', String(t.dataset.carta === carta)))
+  const otra = carta === 'comida' ? 'bebidas' : 'comida'
+  const sw = $('#cv-switch')
+  sw.textContent = otra === 'bebidas' ? 'Bebidas' : 'Comida'
+  sw.dataset.va = otra
+  sw.setAttribute('aria-label', `Ver ${sw.textContent.toLowerCase()}`)
   const secs = data?.[carta] || []
   porId.clear()
   secs.forEach((s) => s.items.forEach((it) => porId.set(it.id, { ...it, cat: s.titulo })))
@@ -131,14 +130,26 @@ $('#cv-x').addEventListener('click', () => dlg.close())
 dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close() })
 
 // Comida / Bebidas
+// El botón del costado lleva a la otra carta: se repliegan las categorías actuales
+// y se despliegan las de la otra (con su color).
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches
 function cambiar(c) {
   if (c === carta) return
-  carta = c
-  history.replaceState(null, '', c === 'bebidas' ? '#bebidas' : location.pathname)
-  render()
-  window.scrollTo({ top: 0 })
+  const bar = $('#cv-bar')
+  const hacer = () => {
+    carta = c
+    history.replaceState(null, '', c === 'bebidas' ? '#bebidas' : location.pathname)
+    render()
+    window.scrollTo({ top: 0 })
+    bar.classList.remove('saliendo')
+    bar.classList.add('entrando')
+    requestAnimationFrame(() => requestAnimationFrame(() => bar.classList.remove('entrando')))
+  }
+  if (quieto) return hacer()
+  bar.classList.add('saliendo')
+  setTimeout(hacer, 180)
 }
-document.querySelectorAll('.cv-tab').forEach((t) => t.addEventListener('click', () => cambiar(t.dataset.carta)))
+$('#cv-switch').addEventListener('click', (e) => cambiar(e.currentTarget.dataset.va))
 window.addEventListener('hashchange', () => { if (location.hash === '#bebidas' || location.hash === '') cambiar(location.hash === '#bebidas' ? 'bebidas' : 'comida') })
 
 // datos: primero lo último guardado (aparece al instante), después lo fresco de Fudo
