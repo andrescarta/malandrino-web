@@ -15,7 +15,7 @@ const MAPS_URL = 'https://maps.app.goo.gl/jLTDVqsv6c8ZxT6M9'
 const INSTAGRAM_URL = 'https://instagram.com/malandrino.sj'
 const WHATSAPP_URL = 'https://wa.me/542646273034'
 
-// --- Hero: fotos de producto que van rotando dentro de los bloques del logo ---
+// --- Hero: fotos de producto que van rotando dentro del arco ---
 // Toma todas las fotos de estas carpetas (agregar una foto ahi la suma sola).
 const HERO_CATEGORIES = ['pizzas', 'schiacciatas', 'calzones', 'picadas']
 const HERO_INTERVAL = 4500 // ms entre foto y foto
@@ -106,7 +106,7 @@ document.querySelector('#app').innerHTML = `
         </div>
       </div>
       <div class="home-hero-media">
-        <div class="home-hero-logo" role="img" aria-label="Productos de Malandrino">
+        <div class="home-hero-arch" role="img" aria-label="Productos de Malandrino">
           <img src="${heroPhotos[0] || ''}" alt="" class="is-active" fetchpriority="high" />
           <img alt="" />
         </div>
@@ -263,7 +263,7 @@ document.querySelectorAll('[data-open-pedir]').forEach((btn) => {
 
 // --- Hero: rotacion de fotos (precarga la siguiente y hace fundido) ---
 function startHeroRotation() {
-  const layers = document.querySelectorAll('.home-hero-logo img')
+  const layers = document.querySelectorAll('.home-hero-arch img')
   if (layers.length < 2 || heroPhotos.length < 2) return
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   let index = 0
