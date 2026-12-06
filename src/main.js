@@ -1,5 +1,6 @@
 import { categoriesMap } from './photos.js'
 import { renderNav, initNav } from './nav.js'
+import { initBienvenida } from './bienvenida.js'
 import './home.css'
 
 
@@ -244,6 +245,7 @@ document.querySelector('#app').innerHTML = `
 `
 
 initNav()
+initBienvenida()
 
 // Instagram carga su script de embeds de forma async; si todavia no esta listo
 // reintentamos un par de veces en vez de asumir que ya existe window.instgrm.

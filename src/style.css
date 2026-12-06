@@ -346,19 +346,37 @@ body {
   transition: transform 0.2s ease;
 }
 
-a.pedir-option:hover {
+a.pedir-option:hover,
+button.bienvenida-option:hover {
   background-color: var(--color-red);
   border-color: var(--color-red);
 }
 
 a.pedir-option:hover .pedir-option-name,
 a.pedir-option:hover .pedir-option-tag,
-a.pedir-option:hover .pedir-option-arrow {
+a.pedir-option:hover .pedir-option-arrow,
+button.bienvenida-option:hover .pedir-option-name,
+button.bienvenida-option:hover .pedir-option-tag,
+button.bienvenida-option:hover .pedir-option-arrow {
   color: var(--color-warm-white);
 }
 
-a.pedir-option:hover .pedir-option-arrow {
+a.pedir-option:hover .pedir-option-arrow,
+button.bienvenida-option:hover .pedir-option-arrow {
   transform: translateX(4px);
+}
+
+/* Popup de bienvenida (home): reusa el modal de "Pedí ya"; las opciones que no son link son botones */
+button.bienvenida-option {
+  width: 100%;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.bienvenida-option:focus-visible {
+  outline: 3px solid var(--color-red);
+  outline-offset: 2px;
 }
 
 .pedir-option.is-disabled {
