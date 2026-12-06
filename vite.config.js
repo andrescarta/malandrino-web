@@ -10,6 +10,7 @@ export default defineConfig({
         platos: resolve(__dirname, 'platos.html'),
         eventos: resolve(__dirname, 'eventos.html'),
         local: resolve(__dirname, 'local.html'),
+        carta: resolve(__dirname, 'carta.html'),
       },
     },
   },

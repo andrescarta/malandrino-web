@@ -1,0 +1,97 @@
+/* ---------- Carta viva (productos de Fudo) ----------
+   Réplica web de las láminas de carta: guarda arriba y abajo, título de sección en vertical
+   (horizontal en celular y en Papas fritas / Postres). Comida en rojo, Bebidas en verde.
+   Fondo siempre crema. */
+body.carta-viva-body { background-color: var(--color-warm-white); overflow-x: clip; }
+
+.cv { --acc: var(--color-red); color: var(--color-black); background: var(--color-warm-white); min-height: 100vh; padding-top: 72px; }
+.cv[data-carta="bebidas"] { --acc: var(--color-green); }
+.cv *, .cv *::before, .cv *::after { box-sizing: border-box; min-width: 0; }
+
+/* guarda: bloque ancho arriba, cuadrado chico abajo (módulos del logo) */
+.cv-guarda { height: 22px; background-color: var(--acc);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='22'%3E%3Crect x='0' y='2' width='31' height='9' rx='1.5'/%3E%3Crect x='34' y='12' width='9' height='9' rx='1.5'/%3E%3C/svg%3E") repeat-x left center;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='22'%3E%3Crect x='0' y='2' width='31' height='9' rx='1.5'/%3E%3Crect x='34' y='12' width='9' height='9' rx='1.5'/%3E%3C/svg%3E") repeat-x left center; }
+
+/* cabecera: Comida / Bebidas */
+.cv-head { max-width: 1240px; margin: 0 auto; padding: 28px max(5vw, 16px) 6px; display: flex; align-items: end; gap: 12px 28px; flex-wrap: wrap; }
+.cv-tabs { display: flex; gap: 22px; }
+.cv-tab { font-family: var(--font-title); font-weight: 900; text-transform: uppercase; font-size: clamp(40px, 8vw, 68px); line-height: .9;
+  background: none; border: 0; padding: 0 0 6px; cursor: pointer; color: var(--color-black); opacity: .22; border-bottom: 5px solid transparent; transition: opacity .2s; }
+.cv-tab:hover { opacity: .5; }
+.cv-tab[aria-selected="true"] { opacity: 1; color: var(--acc); border-bottom-color: var(--acc); }
+.cv-tab:focus-visible, .cv-chips a:focus-visible, .cv-it:focus-visible, .cv-x:focus-visible { outline: 3px solid var(--acc); outline-offset: 3px; }
+.cv-tagline { margin: 0 0 10px auto; font-family: var(--font-caption); font-size: 14px; line-height: 1.45; color: #5b5f5c; text-align: right; max-width: 30ch; }
+
+/* chips de secciones */
+.cv-chips { position: sticky; top: 72px; z-index: 5; background: var(--color-warm-white); border-bottom: 1px solid #ecdcc9;
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 10px max(5vw, 16px) 12px; }
+.cv-chips::-webkit-scrollbar { display: none; }
+.cv-chips a { flex: none; font-family: var(--font-title); font-weight: 900; text-transform: uppercase; font-size: 18px; text-decoration: none;
+  color: var(--acc); border: 1.5px solid var(--acc); border-radius: 6px; padding: 0 14px; min-height: 44px; display: flex; align-items: center; }
+.cv-chips a.on { background: var(--acc); color: var(--color-warm-white); }
+
+/* secciones = láminas */
+.cv-main { max-width: 1240px; margin: 0 auto; padding: 0 max(5vw, 16px); }
+.cv-sec { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); padding: clamp(36px, 5vw, 64px) 0; border-bottom: 1px solid #ecdcc9; scroll-margin-top: 140px; }
+.cv-sec:last-child { border-bottom: 0; }
+.cv-sec h2 { font-family: var(--font-title); font-weight: 900; text-transform: uppercase; color: var(--acc); margin: 0; line-height: .9;
+  writing-mode: vertical-rl; transform: rotate(180deg); font-size: clamp(72px, 9vw, 118px); white-space: nowrap; align-self: start; position: sticky; top: 150px; }
+.cv-sec.h { grid-template-columns: minmax(0, 1fr); }
+.cv-sec.h h2 { writing-mode: horizontal-tb; transform: none; position: static; white-space: normal; font-size: clamp(56px, 8vw, 96px); }
+
+.cv-items { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px 32px; align-content: start; }
+.cv-it { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; width: 100%; text-align: left; font: inherit; color: inherit;
+  background: none; border: 0; border-radius: 10px; padding: 10px; margin: -10px 0; cursor: pointer; min-height: 44px; }
+.cv-it:hover { background: #f6ecdf; }
+.cv-ph { aspect-ratio: 1; border-radius: 8px; overflow: hidden; display: grid; place-items: center; background: var(--acc); }
+.cv-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cv-ph b { font-family: var(--font-title); font-weight: 900; color: var(--color-warm-white); font-size: 44px; line-height: 1; }
+.cv-it .t { display: block; margin: 0; font-family: var(--font-body); font-weight: 500; font-size: 24px; line-height: 1.1; color: var(--acc); }
+.cv-it .d { display: block; margin: 4px 0 0; font-family: var(--font-caption); font-size: 14px; line-height: 1.4; color: #5b5f5c; }
+.cv-pr { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 6px; font-family: var(--font-caption); font-size: 15px; }
+.cv-pr span { white-space: nowrap; font-weight: 700; }
+.cv-pr small { font-weight: 400; color: #5b5f5c; font-size: 13px; margin-right: 4px; }
+
+/* bebidas: lista de precios, sin miniaturas */
+.cv-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 0 40px; align-content: start; }
+.cv-row { display: flex; align-items: baseline; gap: 10px; width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0;
+  border-bottom: 1px dashed #e3d3bf; padding: 12px 4px; min-height: 44px; }
+.cv-row[data-id] { cursor: pointer; }
+.cv-row[data-id]:hover { background: #f6ecdf; }
+.cv-row .t { display: block; margin: 0; font-family: var(--font-body); font-weight: 500; font-size: 20px; line-height: 1.2; color: var(--acc); }
+.cv-row .d { display: block; margin: 2px 0 0; font-family: var(--font-caption); font-size: 13px; color: #5b5f5c; }
+.cv-row .cv-dot { flex: 1; }
+.cv-row .cv-money { font-family: var(--font-caption); font-weight: 700; white-space: nowrap; }
+.cv-cam { display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--acc); margin-left: 8px; vertical-align: middle; }
+
+.cv-state { font-family: var(--font-caption); color: #5b5f5c; padding: 72px 0; text-align: center; }
+.cv-foot { text-align: center; font-family: var(--font-caption); font-size: 14px; color: #5b5f5c; padding: 36px 16px 22px; }
+.cv-foot p { margin: 4px 0; }
+
+/* ficha */
+.cv-dlg { border: 0; padding: 0; border-radius: 14px; width: min(520px, 94vw); max-height: 92vh; background: var(--color-warm-white); color: var(--color-black); box-shadow: 0 24px 70px rgba(16,24,21,.45); }
+.cv-dlg::backdrop { background: rgba(16, 24, 21, .72); }
+.cv-dlg .cv-ph { aspect-ratio: 4 / 5; max-height: 58vh; width: 100%; border-radius: 0; }
+.cv-dlg .cv-ph b { font-size: 120px; }
+.cv-dbody { padding: 20px 24px 24px; }
+.cv-dbody small { font-family: var(--font-title); font-weight: 900; text-transform: uppercase; color: var(--acc); font-size: 16px; }
+.cv-dbody h3 { margin: 2px 0 8px; font-family: var(--font-body); font-weight: 500; font-size: 32px; line-height: 1.05; color: var(--acc); }
+.cv-dbody p { margin: 0 0 12px; font-family: var(--font-caption); color: #5b5f5c; }
+.cv-dbody .cv-pr { font-size: 18px; }
+.cv-x { position: absolute; top: 10px; right: 10px; width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--color-warm-white); color: var(--color-black); font-size: 24px; cursor: pointer; }
+
+@media (max-width: 760px) {
+  .cv-sec { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .cv-sec h2, .cv-sec.h h2 { writing-mode: horizontal-tb; transform: none; position: static; white-space: normal; overflow-wrap: anywhere; font-size: clamp(52px, 15vw, 80px); }
+  .cv-it { grid-template-columns: 80px minmax(0, 1fr); }
+  .cv-it .t { display: block; font-size: 22px; }
+  .cv-tagline { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .cv * { transition: none !important; } }
+
+/* la ficha vive fuera de .cv: toma el color de la carta activa */
+.cv-dlg { --acc: var(--color-red); }
+.cv-dlg[data-carta="bebidas"] { --acc: var(--color-green); }
+/* el menú lateral del nav cerrado deja asomar su sombra sobre el fondo crema */
+.carta-viva-body .nav-dropdown:not(.open) .dropdown-menu { box-shadow: none; }
