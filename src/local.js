@@ -17,7 +17,7 @@ document.querySelector('#app').innerHTML = `
       <div class="prop-wrap">
         <p class="prop-kicker">Malandrino · Urquiza Sur 991</p>
         <h1>El lugar<span>Una esquina para encontrarse</span></h1>
-        <p class="prop-lead">Dos plantas, cada una con su barra, un jardín y la vereda en esquina. Abrimos de miércoles a domingo, de 20 a 2.</p>
+        <p class="prop-lead">Dos plantas, cada una con su barra, un jardín y la vereda en esquina. Abrimos los lunes y de miércoles a domingo, de 20 a 2. Los martes, cerrado.</p>
         <div class="prop-actions">
           <a href="${reservaHref}" target="_blank" rel="noopener" class="prop-btn">Reservá tu mesa</a>
           <a href="${mapsHref}" target="_blank" rel="noopener" class="prop-btn ghost">Cómo llegar</a>

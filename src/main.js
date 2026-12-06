@@ -2,7 +2,6 @@ import { categoriesMap } from './photos.js'
 import { renderNav, initNav } from './nav.js'
 import './home.css'
 
-import heroPhoto from './assets/photos/picadas/_MG_9956bc.jpg'
 
 // --- Foto de "La casa": al azar entre todas las categorias, menos pizza-cenital ---
 const casaPhotoPool = Object.entries(categoriesMap)
@@ -13,6 +12,17 @@ const casaPhoto = casaPhotoPool.length
   : ''
 
 const MAPS_URL = 'https://maps.app.goo.gl/jLTDVqsv6c8ZxT6M9'
+const INSTAGRAM_URL = 'https://instagram.com/malandrino.sj'
+const WHATSAPP_URL = 'https://wa.me/542646273034'
+
+// --- Hero: fotos de producto que van rotando dentro de los bloques del logo ---
+// Toma todas las fotos de estas carpetas (agregar una foto ahi la suma sola).
+const HERO_CATEGORIES = ['pizzas', 'schiacciatas', 'calzones', 'picadas']
+const HERO_INTERVAL = 4500 // ms entre foto y foto
+const heroPhotos = HERO_CATEGORIES.flatMap((c) => categoriesMap[c] || [])
+  .map((src) => ({ src, sort: Math.random() }))
+  .sort((a, b) => a.sort - b.sort)
+  .map(({ src }) => src)
 
 // --- Franjas de palabras: dos filas que corren en sentidos opuestos ---
 const bandWords = ['Pizza', 'Schiacciata', 'Calzones', 'Negroni', 'Birra', 'Tiramisú']
@@ -96,8 +106,9 @@ document.querySelector('#app').innerHTML = `
         </div>
       </div>
       <div class="home-hero-media">
-        <div class="home-hero-photo">
-          <img src="${heroPhoto}" alt="Picada de Malandrino con pan recién salido del horno" fetchpriority="high" />
+        <div class="home-hero-logo" role="img" aria-label="Productos de Malandrino">
+          <img src="${heroPhotos[0] || ''}" alt="" class="is-active" fetchpriority="high" />
+          <img alt="" />
         </div>
         <div class="home-sello" aria-hidden="true">A la<br />piedra</div>
       </div>
@@ -114,7 +125,7 @@ document.querySelector('#app').innerHTML = `
         <dl class="home-casa-facts">
           <div><dt>Biga</dt><dd>Fermentación larga</dd></div>
           <div><dt>Piedra</dt><dd>Horneado</dd></div>
-          <div><dt>Mié a Dom</dt><dd>De 20 a 02 h</dd></div>
+          <div><dt>6 noches</dt><dd>Lunes y de miércoles a domingo</dd></div>
         </dl>
       </div>
     </div>
@@ -154,7 +165,7 @@ document.querySelector('#app').innerHTML = `
       <div class="brindis-text">
         <span class="brindis-kicker">Malandrino</span>
         <h2 class="brindis-heading">Vení a brindar.</h2>
-        <p class="brindis-copy">Tragos clásicos, vermut y música en vivo, de miércoles a domingo desde las 20.</p>
+        <p class="brindis-copy">Tragos clásicos, vermut y música en vivo, todas las noches desde las 20. Solo cerramos los martes.</p>
         <a href="/eventos.html" class="brindis-cta">Ver eventos</a>
       </div>
     </div>
@@ -197,38 +208,37 @@ document.querySelector('#app').innerHTML = `
     <a href="https://maps.app.goo.gl/jLTDVqsv6c8ZxT6M9" target="_blank" rel="noopener" class="reviews-cta">Ver todas las reseñas en Google</a>
   </section>
 
-  <footer class="site-footer">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <img src="/malandrino-hrizontal-blanco.svg" alt="Malandrino" class="footer-logo" />
-        <p class="footer-line">Urquiza Sur 991, Capital, San Juan</p>
-        <p class="footer-line">Miércoles a Domingo &middot; 20:00 a 02:00</p>
+  <footer class="home-footer">
+    <div class="home-wrap">
+      <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener" class="home-footer-handle">@malandrino.sj</a>
+      <div class="home-footer-grid">
+        <div class="home-footer-col">
+          <h3>Dónde</h3>
+          <p>Urquiza Sur 991, Capital, San Juan</p>
+          <a href="${MAPS_URL}" target="_blank" rel="noopener">Cómo llegar &#8599;</a>
+        </div>
+        <div class="home-footer-col">
+          <h3>Cuándo</h3>
+          <p>Lunes y de miércoles a domingo, de 20 a 02&nbsp;h</p>
+          <p class="is-muted">Martes cerrado</p>
+        </div>
+        <div class="home-footer-col">
+          <h3>Contacto</h3>
+          <a href="${WHATSAPP_URL}" target="_blank" rel="noopener">WhatsApp &#8599;</a>
+          <a href="tel:+542646273034">+54 264 627-3034</a>
+          <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener">Instagram &#8599;</a>
+        </div>
+        <div class="home-footer-col">
+          <h3>Más</h3>
+          <a href="https://forms.gle/fgz293U4Pm69zvH78" target="_blank" rel="noopener">Sumate al equipo</a>
+          <a href="https://forms.gle/yp7Q11MC4cFJqdnk8" target="_blank" rel="noopener">Organizá tu evento</a>
+          <a href="https://forms.gle/KEa8T3n4dSS7wmZX7" target="_blank" rel="noopener">Encuesta de satisfacción</a>
+        </div>
       </div>
-
-      <div class="footer-extra">
-        <p class="footer-extra-title">Más</p>
-        <a href="https://forms.gle/fgz293U4Pm69zvH78" target="_blank" rel="noopener" class="footer-extra-link">Sumate al equipo</a>
-        <a href="https://forms.gle/yp7Q11MC4cFJqdnk8" target="_blank" rel="noopener" class="footer-extra-link">Organizá tu evento en Malandrino</a>
-        <a href="https://forms.gle/KEa8T3n4dSS7wmZX7" target="_blank" rel="noopener" class="footer-extra-link">Encuesta de satisfacción</a>
+      <div class="home-footer-bottom">
+        <img src="/malandrino-hrizontal-blanco.svg" alt="Malandrino" />
+        <p>&copy; ${new Date().getFullYear()} Malandrino. Todos los derechos reservados.</p>
       </div>
-
-      <div class="footer-links">
-        <a href="https://instagram.com/malandrino.sj" target="_blank" rel="noopener" class="footer-social">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm0 9.837a3.837 3.837 0 1 1 0-7.674 3.837 3.837 0 0 1 0 7.674zm6.406-10.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
-          <span>@malandrino.sj</span>
-        </a>
-        <a href="https://wa.me/542646273034" target="_blank" rel="noopener" class="footer-social">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.148-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.876 1.213 3.074.148.198 2.096 3.2 5.077 4.487.71.306 1.263.489 1.694.626.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.412-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2c-5.514 0-9.996 4.48-9.996 9.997 0 1.762.462 3.484 1.34 5.003L2 22l5.117-1.342a9.96 9.96 0 0 0 4.887 1.244h.004c5.514 0 9.996-4.48 9.996-9.997C21.996 6.48 17.518 2 12.004 2zm5.835 15.827a8.283 8.283 0 0 1-5.835 2.416h-.003a8.294 8.294 0 0 1-4.226-1.157l-.303-.18-3.036.797.81-2.96-.198-.304a8.278 8.278 0 0 1-1.27-4.426c0-4.583 3.73-8.312 8.316-8.312a8.266 8.266 0 0 1 5.878 2.437 8.262 8.262 0 0 1 2.432 5.876 8.282 8.282 0 0 1-2.412 5.813z"/></svg>
-          <span>+54 264 627-3034</span>
-        </a>
-        <a href="tel:+542646273034" class="footer-social">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.4 21 3 13.6 3 4.5a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.24.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2z"/></svg>
-          <span>+54 264 627-3034</span>
-        </a>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <p>&copy; ${new Date().getFullYear()} Malandrino. Todos los derechos reservados.</p>
     </div>
   </footer>
 `
@@ -250,3 +260,27 @@ processInstagramEmbeds()
 document.querySelectorAll('[data-open-pedir]').forEach((btn) => {
   btn.addEventListener('click', () => document.querySelector('#pedir-ya-btn')?.click())
 })
+
+// --- Hero: rotacion de fotos (precarga la siguiente y hace fundido) ---
+function startHeroRotation() {
+  const layers = document.querySelectorAll('.home-hero-logo img')
+  if (layers.length < 2 || heroPhotos.length < 2) return
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  let index = 0
+  let front = 0
+  setInterval(() => {
+    if (document.hidden) return
+    const nextIndex = (index + 1) % heroPhotos.length
+    const pre = new Image()
+    pre.onload = () => {
+      const back = 1 - front
+      layers[back].src = heroPhotos[nextIndex]
+      layers[back].classList.add('is-active')
+      layers[front].classList.remove('is-active')
+      front = back
+      index = nextIndex
+    }
+    pre.src = heroPhotos[nextIndex]
+  }, HERO_INTERVAL)
+}
+startHeroRotation()

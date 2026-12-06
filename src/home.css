@@ -1,7 +1,7 @@
 /* ==========================================================================
    Home (fusion con la propuesta de Lovable)
-   Tipografia y colores del manual: Saira (titulos), Spirits Neutral (subtitulos
-   y textos cortos), Satoshi (parrafos). Paleta: rojo, tinta, crema, verde.
+   Tipografia: Saira Condensed (titulos), Fraunces (subtitulos y parrafos),
+   Satoshi (descripciones y textos de tercer nivel). Paleta: rojo, tinta, crema, verde.
    Esquinas apenas redondeadas, como el sello.
    ========================================================================== */
 
@@ -90,7 +90,8 @@
 .home-hero-sub {
   font-family: var(--font-body);
   font-weight: 400;
-  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  font-style: italic;
+  font-size: clamp(1.2rem, 2vw, 1.45rem);
   line-height: 1.4;
   color: rgba(255, 250, 243, 0.8);
   max-width: 30ch;
@@ -111,18 +112,35 @@
   justify-self: end;
 }
 
-.home-hero-photo {
-  aspect-ratio: 4 / 5;
-  border: 4px solid var(--color-red);
-  border-radius: 10px;
-  overflow: hidden;
+.home-hero-logo {
+  position: relative;
+  aspect-ratio: 376 / 385;
+  background: rgba(255, 250, 243, 0.06);
+  /* Los tres bloques del isotipo: el ancho arriba y los dos cuadrados abajo */
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 376 385' preserveAspectRatio='none'%3E%3Crect x='0' y='0' width='376' height='185' rx='10'/%3E%3Crect x='0' y='200' width='178' height='185' rx='10'/%3E%3Crect x='198' y='200' width='178' height='185' rx='10'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 376 385' preserveAspectRatio='none'%3E%3Crect x='0' y='0' width='376' height='185' rx='10'/%3E%3Crect x='0' y='200' width='178' height='185' rx='10'/%3E%3Crect x='198' y='200' width='178' height='185' rx='10'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
 }
 
-.home-hero-photo img {
+.home-hero-logo img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 70%;
   display: block;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 1.2s ease, transform 6s ease-out;
+}
+
+.home-hero-logo img.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-logo img { transition: none; transform: none; }
 }
 
 .home-sello {
@@ -191,8 +209,8 @@
 .home-casa-title .is-red { color: var(--color-red); }
 
 .home-casa-copy {
-  font-family: var(--font-caption);
-  font-size: 1.1rem;
+  font-family: var(--font-body);
+  font-size: 1.2rem;
   line-height: 1.6;
   color: rgba(16, 24, 21, 0.72);
   max-width: 46ch;
@@ -217,7 +235,7 @@
 }
 
 .home-casa-facts dd {
-  font-family: var(--font-body);
+  font-family: var(--font-caption);
   font-size: 0.95rem;
   color: rgba(16, 24, 21, 0.65);
   margin: 0.35rem 0 0;
@@ -359,7 +377,7 @@
   position: absolute;
   left: 1rem;
   bottom: 1rem;
-  font-family: var(--font-body);
+  font-family: var(--font-caption);
   font-size: 0.95rem;
   color: var(--color-warm-white);
   background: var(--color-black);
@@ -370,4 +388,87 @@
 @media (max-width: 760px) {
   .home-lugar-grid { grid-template-columns: 1fr; }
   .home-lugar-map { aspect-ratio: 1 / 1; }
+}
+
+/* ---------- Footer (estilo de la propuesta de Lovable) ---------- */
+.home-footer {
+  width: 100%;
+  background: var(--color-red);
+  color: var(--color-warm-white);
+  padding: 5rem 0 2rem;
+}
+
+.home-footer-handle {
+  display: block;
+  font-family: var(--font-title);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(3rem, 13vw, 10.5rem);
+  line-height: 0.9;
+  color: var(--color-warm-white);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.2s ease;
+}
+
+.home-footer-handle:hover { color: var(--color-black); }
+
+.home-footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 3.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 250, 243, 0.3);
+}
+
+.home-footer-col h3 {
+  font-family: var(--font-caption);
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin: 0 0 0.9rem;
+  opacity: 0.85;
+}
+
+.home-footer-col p,
+.home-footer-col a {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: var(--color-warm-white);
+  text-decoration: none;
+  margin: 0 0 0.4rem;
+}
+
+.home-footer-col a:hover { color: var(--color-black); }
+
+.home-footer-col .is-muted { opacity: 0.75; }
+
+.home-footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 4rem;
+}
+
+.home-footer-bottom img { height: 26px; width: auto; display: block; }
+
+.home-footer-bottom p {
+  font-family: var(--font-caption);
+  font-size: 0.85rem;
+  margin: 0;
+  opacity: 0.8;
+}
+
+@media (max-width: 900px) {
+  .home-footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .home-footer-grid { grid-template-columns: 1fr; }
 }
