@@ -4,12 +4,12 @@
    Fondo siempre crema. */
 body.carta-viva-body { background-color: var(--color-warm-white); overflow-x: clip; }
 
-.cv { --acc: var(--color-red); color: var(--color-black); background: var(--color-warm-white); min-height: 100vh; padding-top: 72px; }
+.cv { --acc: var(--color-red); color: var(--color-black); background: var(--color-warm-white); min-height: 100vh; padding-top: var(--nav-h, 72px); }
 .cv[data-carta="bebidas"] { --acc: var(--color-green); }
 .cv *, .cv *::before, .cv *::after { box-sizing: border-box; min-width: 0; }
 
 /* barra: categorías a la izquierda, botón a la otra carta a la derecha */
-.cv-bar { position: sticky; top: 72px; z-index: 5; background: var(--color-warm-white); border-bottom: 1px solid #ecdcc9;
+.cv-bar { position: sticky; top: var(--nav-h, 72px); z-index: 5; background: var(--color-warm-white); border-bottom: 1px solid #ecdcc9;
   display: flex; align-items: center; gap: 12px; padding: 12px max(5vw, 16px); }
 .cv-switch { flex: none; margin-left: auto; font-family: var(--font-title); font-weight: 900; text-transform: uppercase; font-size: 26px; line-height: 1;
   min-height: 52px; padding: 0 22px; border-radius: 8px; border: 0; cursor: pointer; color: var(--color-warm-white);
@@ -33,7 +33,7 @@ body.carta-viva-body { background-color: var(--color-warm-white); overflow-x: cl
 /* secciones = láminas */
 .cv-main { max-width: 1240px; margin: 0 auto; padding: 0 max(5vw, 16px); }
 .cv-main > .cv-sec:first-child { padding-top: clamp(28px, 4vw, 48px); }
-.cv-sec { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); padding: clamp(36px, 5vw, 64px) 0; border-bottom: 1px solid #ecdcc9; scroll-margin-top: 140px; }
+.cv-sec { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: clamp(20px, 4vw, 56px); padding: clamp(36px, 5vw, 64px) 0; border-bottom: 1px solid #ecdcc9; scroll-margin-top: calc(var(--nav-h, 72px) + 130px); }
 .cv-sec:last-child { border-bottom: 0; }
 .cv-sec h2 { font-family: var(--font-title); font-weight: 900; text-transform: uppercase; color: var(--acc); margin: 0; line-height: .9;
   writing-mode: vertical-rl; transform: rotate(180deg); font-size: clamp(72px, 9vw, 118px); white-space: nowrap; align-self: start; position: sticky; top: 150px; }
@@ -86,7 +86,9 @@ body.carta-viva-body { background-color: var(--color-warm-white); overflow-x: cl
   .cv-sec h2, .cv-sec.h h2 { writing-mode: horizontal-tb; transform: none; position: static; white-space: normal; overflow-wrap: anywhere; font-size: clamp(52px, 15vw, 80px); }
   .cv-it { grid-template-columns: 80px minmax(0, 1fr); }
   .cv-it .t { display: block; font-size: 22px; }
-  .cv-switch { font-size: 20px; min-height: 46px; padding: 0 14px; }
+  /* celular: el botón a la otra carta va arriba, en su propia fila, y las categorías debajo */
+  .cv-bar { flex-direction: column; align-items: stretch; gap: 8px; padding-top: 8px; }
+  .cv-switch { order: -1; align-self: flex-end; font-size: 20px; min-height: 44px; padding: 0 16px; }
   .cv-chips a { font-size: 16px; padding: 0 11px; }
 }
 @media (prefers-reduced-motion: reduce) { .cv *, .cv-switch { transition: none !important; } }

@@ -44,6 +44,14 @@ document.querySelector('#app').innerHTML = `
 `
 initNav()
 
+// Alto real del nav (en algunos celulares es más alto que 72px): la barra de categorías se pega justo debajo.
+const navEl = document.querySelector('.navbar')
+if (navEl) {
+  const medir = () => document.documentElement.style.setProperty('--nav-h', navEl.getBoundingClientRect().height + 'px')
+  medir()
+  new ResizeObserver(medir).observe(navEl)
+}
+
 const $ = (s) => document.querySelector(s)
 const root = $('#cv')
 let data = null
